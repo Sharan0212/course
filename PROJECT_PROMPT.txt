@@ -1,0 +1,170 @@
+Create a complete, production-ready **Student Course Registration Portal** named **Indian**.
+
+TECHNOLOGY
+- Backend: Java 17, Spring Boot, Spring Web, Spring Data JPA, Maven
+- Frontend: React.js + Vite, Axios, responsive CSS
+- Database: MySQL
+- Architecture: Controller -> Service -> Repository -> Entity/DTO
+- REST API communication between React and Java backend
+
+MODULES
+
+1. Admin Dashboard
+- Total students
+- Total courses
+- Active registrations
+- Available course seats
+- Registration statistics
+- Recent registrations
+
+2. Student Management
+- Add student
+- Edit student
+- Delete student
+- Search student
+- View student profile
+- Fields: student ID, name, email, phone, department, semester, academic year, status
+
+3. Course Management
+- Add course
+- Edit course
+- Delete course
+- Search course
+- Filter by department and semester
+- Course code
+- Course name
+- Description
+- Credits
+- Faculty
+- Department
+- Semester
+- Maximum seats
+- Available seats
+- Course status
+
+4. Course Registration
+- Select student
+- Browse available courses
+- Register for a course
+- Withdraw from a course
+- Prevent duplicate registration
+- Prevent registration when seats are full
+- Enforce maximum credit limit per semester
+- Show registration confirmation
+- Track REGISTERED, WITHDRAWN and COMPLETED status
+
+5. Student Portal
+- View profile
+- View available courses
+- Register courses
+- View current registered courses
+- View registration history
+- View total registered credits
+
+6. Reports
+- Student-wise registration report
+- Course-wise enrollment report
+- Department-wise enrollment
+- Semester-wise enrollment
+- Available-seat report
+
+DATABASE TABLES
+
+students(
+ id BIGINT PRIMARY KEY AUTO_INCREMENT,
+ student_code VARCHAR(50) UNIQUE,
+ name VARCHAR(150),
+ email VARCHAR(150) UNIQUE,
+ phone VARCHAR(30),
+ department VARCHAR(100),
+ semester INT,
+ academic_year VARCHAR(20),
+ status VARCHAR(30)
+)
+
+courses(
+ id BIGINT PRIMARY KEY AUTO_INCREMENT,
+ course_code VARCHAR(50) UNIQUE,
+ course_name VARCHAR(200),
+ description TEXT,
+ credits INT,
+ faculty VARCHAR(150),
+ department VARCHAR(100),
+ semester INT,
+ max_seats INT,
+ available_seats INT,
+ status VARCHAR(30)
+)
+
+registrations(
+ id BIGINT PRIMARY KEY AUTO_INCREMENT,
+ student_id BIGINT,
+ course_id BIGINT,
+ registration_date DATE,
+ status VARCHAR(30),
+ UNIQUE(student_id, course_id)
+)
+
+BACKEND REQUIREMENTS
+- Java 17 + Spring Boot
+- JPA entity relationships
+- Repository interfaces
+- Service layer
+- REST controllers
+- DTOs
+- Bean validation
+- Global exception handling
+- CORS configuration
+- Transactional registration/withdrawal logic
+- Prevent duplicate registration
+- Prevent available seats from becoming negative
+- Automatically increase seats after withdrawal
+- Calculate student's registered credits
+- Configurable semester credit limit
+- MySQL configuration using placeholders
+- Sample seed data
+
+SUGGESTED API
+GET/POST/PUT/DELETE /api/students
+GET/POST/PUT/DELETE /api/courses
+GET /api/courses/available
+GET /api/registrations
+POST /api/registrations
+PUT /api/registrations/{id}/withdraw
+GET /api/registrations/student/{studentId}
+GET /api/dashboard
+
+FRONTEND PAGES
+- Dashboard
+- Students
+- Student Profile
+- Courses
+- Course Details
+- Register Course
+- My Registrations
+- Registration History
+- Reports
+
+UI REQUIREMENTS
+- Modern professional university/college portal
+- Responsive desktop/tablet/mobile layout
+- Sidebar and navbar
+- Dashboard cards
+- Course cards/table
+- Registration forms
+- Search and filtering
+- Loading, empty and error states
+- Toast notifications
+- Confirmation dialog before withdrawal
+- Every visible application header/navbar must display exactly **Indian**
+
+PROJECT STRUCTURE
+student-course-registration-portal/
+  backend/
+  frontend/
+  database/
+  screenshots/
+  README.md
+  PROJECT_PROMPT.txt
+
+Provide complete setup instructions for MySQL, Spring Boot and React.
